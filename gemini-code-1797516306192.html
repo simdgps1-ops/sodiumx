@@ -1,0 +1,2954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SODIUM | Since 2026</title>
+    <style>
+        :root {
+            --bg-main: #0e0d0b;
+            --bg-elevated: #161411;
+            --bg-card: rgba(20, 18, 15, 0.94);
+            --bg-soft: rgba(245, 235, 214, 0.035);
+            --border-color: rgba(245, 158, 11, 0.22);
+            --border-strong: rgba(245, 158, 11, 0.58);
+            --accent: #f59e0b;
+            --accent-hover: #fbbf24;
+            --accent-glow: rgba(245, 158, 11, 0.28);
+            --green: #22c55e;
+            --green-soft: rgba(34, 197, 94, 0.12);
+            --text-main: #f5ebd6;
+            --text-muted: #b3a48b;
+            --text-dim: #7c705d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 72% 38%, rgba(245, 158, 11, 0.15) 0%, transparent 44%),
+                radial-gradient(circle at 18% 25%, rgba(217, 119, 6, 0.1) 0%, transparent 42%),
+                radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.07) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(16px);
+            position: sticky;
+            top: 0;
+            z-index: 150;
+            background: rgba(14, 13, 11, 0.88);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .brand-logo-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 1.32rem;
+            font-weight: 800;
+            letter-spacing: 2.5px;
+            color: var(--text-main);
+        }
+
+        .brand-sub {
+            font-size: 0.68rem;
+            letter-spacing: 1.4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            display: block;
+            margin-top: -3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .nav-link, .nav-dropdown-btn {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0;
+        }
+
+        .nav-link:hover,
+        .nav-link.active,
+        .nav-dropdown-btn:hover,
+        .nav-dropdown-btn.active {
+            color: var(--accent);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 12px);
+            left: 0;
+            min-width: 210px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.5rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+            display: none;
+            flex-direction: column;
+            gap: 0.25rem;
+            z-index: 200;
+        }
+
+        .dropdown.open .dropdown-menu {
+            display: flex;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 0.65rem 0.85rem;
+            border-radius: 9px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.18s, color 0.18s;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent);
+        }
+
+        .dropdown-item span.tag {
+            font-size: 0.7rem;
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            padding: 0.1rem 0.45rem;
+            border-radius: 999px;
+        }
+
+        /* Header Right Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .discord-user-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.32rem 0.75rem 0.32rem 0.35rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .discord-user-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 14px var(--accent-glow);
+        }
+
+        .discord-user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .cart-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: rgba(245, 158, 11, 0.08);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .cart-pill:hover {
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--accent);
+        }
+
+        .cart-count {
+            background: var(--accent);
+            color: #12110f;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.05rem 0.45rem;
+            border-radius: 999px;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.76rem;
+            padding: 0.3rem 0.62rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: #12110f;
+        }
+
+        /* Views */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO SPLIT LAYOUT */
+        .hero-wrapper {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 3.2rem 6% 2.5rem;
+        }
+
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            min-height: 56vh;
+        }
+
+        .hero-left h1 {
+            font-size: 3.25rem;
+            font-weight: 800;
+            line-height: 1.14;
+            margin-bottom: 1.15rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-dynamic-line {
+            display: block;
+            color: var(--accent);
+            min-height: 1.2em;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 3px;
+            height: 0.9em;
+            background: var(--accent);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .hero-left p {
+            color: var(--text-muted);
+            font-size: 1.06rem;
+            max-width: 530px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-left p strong {
+            color: var(--text-main);
+        }
+
+        /* Card Add Discord Personal (dskln_) */
+        .discord-add-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.85rem;
+            background: rgba(245, 235, 214, 0.04);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 0.65rem 0.9rem;
+            margin-bottom: 1.65rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .discord-add-card img {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+            flex-shrink: 0;
+        }
+
+        .discord-add-meta {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .discord-add-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .discord-add-handle {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.4px;
+        }
+
+        .discord-copy-pill {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.42rem 0.78rem;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: 0.35rem;
+        }
+
+        .discord-copy-pill:hover {
+            background: var(--accent);
+            color: #12110f;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.95rem;
+        }
+
+        .btn-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.85rem 1.65rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.22s;
+            border: 1px solid transparent;
+        }
+
+        .btn-pill-dark {
+            background: rgba(245, 235, 214, 0.05);
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .btn-pill-dark:hover {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent);
+        }
+
+        .btn-pill-accent {
+            background: var(--accent);
+            color: #12110f;
+            box-shadow: 0 6px 22px var(--accent-glow);
+        }
+
+        .btn-pill-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* PLACA VIDEO 3D DESIGN */
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .gpu-3d-box {
+            width: 100%;
+            max-width: 490px;
+            position: relative;
+            transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
+            filter: drop-shadow(0 26px 45px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 28px rgba(245, 158, 11, 0.16));
+            transition: transform 0.35s ease, filter 0.35s ease;
+        }
+
+        .gpu-3d-box:hover {
+            transform: perspective(1000px) rotateY(-2deg) rotateX(1deg);
+            filter: drop-shadow(0 30px 52px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 36px rgba(245, 158, 11, 0.24));
+        }
+
+        .gpu-3d-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .trust-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.2rem;
+            margin-top: 3.5rem;
+            padding-top: 2.2rem;
+            border-top: 1px solid rgba(245, 158, 11, 0.14);
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.45rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--border-strong);
+        }
+
+        .trust-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .trust-item h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .trust-item p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* PAGINA DE CUMPARARE */
+        .catalog-section {
+            padding: 3.2rem 6% 4.5rem;
+            max-width: 1160px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .pricing-top {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+
+        .pricing-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2.6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-top h2 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            margin-bottom: 0.45rem;
+        }
+
+        .pricing-top p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .filter-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-muted);
+            padding: 0.55rem 1.35rem;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-main);
+        }
+
+        .filter-pill.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #12110f;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            align-items: stretch;
+        }
+
+        .shop-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 1.7rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+            position: relative;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .shop-card.featured {
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.09) 0%, rgba(20, 18, 15, 0.98) 42%);
+            border-color: var(--border-strong);
+            box-shadow: 0 12px 36px rgba(245, 158, 11, 0.11);
+        }
+
+        .shop-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .shop-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--text-main);
+        }
+
+        .badge-pro {
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            background: var(--accent);
+            color: #12110f;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .badge-free {
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .shop-price-line {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .shop-price {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: var(--text-main);
+        }
+
+        .shop-card.featured .shop-price {
+            color: var(--accent);
+        }
+
+        .shop-period {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .shop-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            min-height: 2.6em;
+        }
+
+        .shop-sep {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.07);
+            margin-bottom: 1.15rem;
+        }
+
+        .shop-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.62rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .shop-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            font-size: 0.86rem;
+            color: var(--text-main);
+        }
+
+        .shop-features li svg {
+            width: 15px;
+            height: 15px;
+            color: var(--green);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .shop-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .shop-btn-main {
+            flex: 1;
+            padding: 0.72rem 0.95rem;
+            border-radius: 9px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .shop-btn-main:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .shop-card.featured .shop-btn-main {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #12110f;
+        }
+
+        .shop-card.featured .shop-btn-main:hover {
+            background: var(--accent-hover);
+            color: #12110f;
+        }
+
+        .shop-btn-cart {
+            padding: 0.72rem 0.95rem;
+            border-radius: 9px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border-strong);
+            background: rgba(245, 158, 11, 0.08);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .shop-btn-cart:hover {
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        .payments-bar {
+            margin-top: 2.3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .payments-title {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-right: 0.25rem;
+        }
+
+        .pay-chip {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.36rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        .pay-chip.highlight {
+            color: var(--accent);
+            border-color: var(--border-strong);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        /* PAGINA PROOF (VIRUSTOTAL + POWERSHELL NOTE) */
+        .proof-section {
+            padding: 3.2rem 6% 4.5rem;
+            max-width: 1120px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .proof-header {
+            margin-bottom: 2.1rem;
+        }
+
+        .proof-header h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.45rem;
+        }
+
+        .proof-header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 720px;
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.35rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .proof-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .proof-card.pro-proof {
+            border-color: var(--border-strong);
+            background: linear-gradient(180deg, rgba(245, 158, 11, 0.07) 0%, rgba(20, 18, 15, 0.96) 45%);
+        }
+
+        .proof-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .proof-card-top h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        .vt-pill {
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--green);
+            background: var(--green-soft);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+        }
+
+        .vt-frame {
+            width: 100%;
+            min-height: 220px;
+            border-radius: 12px;
+            border: 1px dashed var(--border-strong);
+            background: rgba(14, 13, 11, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        .vt-frame img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .vt-placeholder {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.86rem;
+        }
+
+        .vt-placeholder strong {
+            display: block;
+            color: var(--accent);
+            font-size: 0.92rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .proof-ps-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.55rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .ps-code-box {
+            background: rgba(14, 13, 11, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.8rem 0.95rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.84rem;
+            color: var(--accent);
+            word-break: break-all;
+        }
+
+        .zoom-modal-img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            background: #0b0a08;
+        }
+
+        /* PAGINA WHY US */
+        .why-section {
+            padding: 3.2rem 6% 4.5rem;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .why-header {
+            margin-bottom: 2.2rem;
+        }
+
+        .why-header h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.55rem;
+        }
+
+        .why-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 720px;
+        }
+
+        .why-story-card {
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(20, 18, 15, 0.96));
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 1.85rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+        }
+
+        .why-story-card p {
+            color: var(--text-main);
+            font-size: 0.98rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .why-story-card p:last-child {
+            margin-bottom: 0;
+            color: var(--text-muted);
+        }
+
+        .why-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .why-pillar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 1.45rem;
+        }
+
+        .why-pillar-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .why-pillar h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+        }
+
+        .why-pillar p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .socials-block-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .socials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem;
+        }
+
+        .social-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.4rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .social-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .social-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .social-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .social-platform {
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .social-handle {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .social-cta {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        /* PAGINA CHECKOUT DEDICATA (INCREDERE + COPIERE AUTOMATA) */
+        .checkout-section {
+            padding: 3rem 6% 4.5rem;
+            max-width: 1020px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .checkout-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .checkout-back:hover {
+            color: var(--accent);
+        }
+
+        .checkout-header {
+            margin-bottom: 2rem;
+        }
+
+        .checkout-header h2 {
+            font-size: 2.1rem;
+            font-weight: 800;
+            margin-bottom: 0.35rem;
+        }
+
+        .checkout-header p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+        }
+
+        .checkout-card.highlight-card {
+            border-color: var(--border-strong);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .checkout-card-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkout-seller-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.9rem;
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid var(--border-strong);
+            border-radius: 14px;
+            padding: 0.9rem 1.05rem;
+            margin-bottom: 1.35rem;
+        }
+
+        .checkout-seller-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .checkout-seller-info img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 1px solid var(--border-strong);
+        }
+
+        .seller-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: 0.3px;
+        }
+
+        .seller-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .field-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 0.45rem;
+        }
+
+        .field-input, .field-select {
+            width: 100%;
+            background: rgba(14, 13, 11, 0.85);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 0.72rem 0.9rem;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field-input:focus, .field-select:focus {
+            border-color: var(--accent);
+        }
+
+        .auto-message-box {
+            width: 100%;
+            min-height: 112px;
+            background: rgba(14, 13, 11, 0.95);
+            border: 1px dashed var(--border-strong);
+            border-radius: 12px;
+            padding: 0.9rem;
+            color: var(--text-main);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.86rem;
+            line-height: 1.55;
+            resize: none;
+            margin-bottom: 0.85rem;
+        }
+
+        .checkout-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin-top: 1.35rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .checkout-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid var(--border-strong);
+            color: var(--accent);
+            font-size: 0.74rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .checkout-summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 0.92rem;
+        }
+
+        .checkout-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .trust-badges-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 1.35rem;
+        }
+
+        .trust-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            background: var(--green-soft);
+            border: 1px solid rgba(34, 197, 94, 0.28);
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem;
+            font-size: 0.84rem;
+            color: var(--text-main);
+        }
+
+        .trust-badge-row svg {
+            width: 17px;
+            height: 17px;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            padding: 3rem 6% 4.5rem;
+            max-width: 960px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .faq-section h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-sub {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 1.1rem 1.35rem;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .faq-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-icon {
+            color: var(--accent);
+            font-size: 1.25rem;
+            font-weight: 700;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0.9rem 1.35rem 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+            border-top: 1px solid rgba(245, 158, 11, 0.12);
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* MODALS */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            max-width: 470px;
+            width: 100%;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .modal.modal-wide {
+            max-width: 780px;
+        }
+
+        .modal h3 {
+            margin-bottom: 0.45rem;
+            font-size: 1.35rem;
+        }
+
+        .modal-price {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.85rem;
+        }
+
+        .modal p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-discord-box {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-strong);
+            padding: 0.75rem 0.95rem;
+            border-radius: 12px;
+            margin-bottom: 1.1rem;
+        }
+
+        .modal-discord-box img {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .pay-box {
+            background: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 0.95rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            gap: 0.6rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.78rem 1.1rem;
+            border-radius: 10px;
+            border: none;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(245, 158, 11, 0.12);
+            color: var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #12110f;
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .cart-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 1.25rem;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-soft);
+            border: 1px solid var(--border-color);
+            padding: 0.65rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-weight: 700;
+            cursor: pointer;
+            margin-left: 0.65rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.6rem 6%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.86rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 920px) {
+            .hero-split, .checkout-grid, .why-pillars, .socials-grid, .proof-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-split {
+                text-align: center;
+            }
+            .hero-left p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .discord-add-card, .hero-buttons {
+                justify-content: center;
+            }
+            .trust-strip {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand" onclick="switchView('home')">
+            <div class="brand-logo-wrap">
+                <img src="logo.png" alt="SODIUM Logo" onerror="this.replaceWith(createFallbackChip(32))">
+            </div>
+            <div>
+                <span class="brand-name">SODIUM</span>
+                <span class="brand-sub">Since 2026</span>
+            </div>
+        </div>
+
+        <nav>
+            <button type="button" class="nav-link active" id="nav-home" onclick="switchView('home')" data-i18n="nav_home">Home</button>
+
+            <div class="dropdown" id="categoryDropdown">
+                <button type="button" class="nav-dropdown-btn" id="nav-products" onclick="toggleDropdown(event)">
+                    <span data-i18n="nav_products">Products</span>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2.5 4.5L6 8L9.5 4.5"/>
+                    </svg>
+                </button>
+                <div class="dropdown-menu">
+                    <button type="button" class="dropdown-item" onclick="openCategory('free')">
+                        <span>Free</span>
+                        <span class="tag">0€</span>
+                    </button>
+                    <button type="button" class="dropdown-item" onclick="openCategory('paid')">
+                        <span>Paid</span>
+                        <span class="tag">PRO</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" class="nav-link" id="nav-proof" onclick="switchView('proof')" data-i18n="nav_proof">Proof</button>
+            <button type="button" class="nav-link" id="nav-why" onclick="switchView('why')" data-i18n="nav_why">Why Us</button>
+            <button type="button" class="nav-link" id="nav-faq" onclick="switchView('faq')" data-i18n="nav_faq">FAQ</button>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="discord-user-btn" onclick="openDiscordAddModal()" title="Add on Discord: dskln_">
+                <img src="avatar_dskln.png" alt="dskln_" class="discord-user-avatar" onerror="this.replaceWith(createFallbackChip(24))">
+                <span>dskln_</span>
+            </button>
+
+            <button type="button" class="cart-pill" onclick="openCartModal()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <circle cx="9" cy="21" r="1.5"/>
+                    <circle cx="20" cy="21" r="1.5"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span data-i18n="cart_label">Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <div class="lang-switch" role="group" aria-label="Language switcher">
+                <button type="button" class="lang-btn" id="btn-ro" onclick="setLanguage('ro')">RO</button>
+                <button type="button" class="lang-btn active" id="btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- PAGINA 1: HERO SPLIT + PLACA VIDEO 3D + 01/02/03 -->
+        <section class="view-section active" id="view-home">
+            <div class="hero-wrapper">
+                <div class="hero-split">
+                    <div class="hero-left">
+                        <h1>
+                            <span data-i18n="hero_looking">Looking for</span>
+                            <span class="hero-dynamic-line"><span id="typewriterText"></span><span class="cursor-blink"></span></span>
+                            <span data-i18n="hero_covered">We've got you covered.</span>
+                        </h1>
+                        <p data-i18n-html="hero_desc">
+                            <strong>SODIUM</strong> is your hub for free direct-download packs and PRO Windows optimization — pick <strong>Free</strong> or <strong>Paid</strong> from the top menu.
+                        </p>
+
+                        <div class="discord-add-card">
+                            <img src="avatar_dskln.png" alt="dskln_" onerror="this.replaceWith(createFallbackChip(36))">
+                            <div class="discord-add-meta">
+                                <span class="discord-add-label" data-i18n="discord_add_label">ADD ON DISCORD</span>
+                                <span class="discord-add-handle">dskln_</span>
+                            </div>
+                            <button type="button" class="discord-copy-pill" onclick="copyDiscordHandle(this)" data-i18n="copy_handle">Copy</button>
+                        </div>
+
+                        <div class="hero-buttons">
+                            <button type="button" class="btn-pill btn-pill-dark" onclick="openDiscordAddModal()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+                                </svg>
+                                <span data-i18n="btn_add_discord">Add Discord: dskln_</span>
+                            </button>
+                            <button type="button" class="btn-pill btn-pill-accent" onclick="openCategory('free')">
+                                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M2.5 4.5L6 8L9.5 4.5"/>
+                                </svg>
+                                <span data-i18n="btn_check_products">Check our Products</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hero-right">
+                        <div class="gpu-3d-box">
+                            <svg class="gpu-3d-svg" viewBox="0 0 540 330" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gpuBody3D" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#221e18"/>
+                                        <stop offset="50%" stop-color="#14120f"/>
+                                        <stop offset="100%" stop-color="#0a0907"/>
+                                    </linearGradient>
+                                    <linearGradient id="gpuEdge3D" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#fbbf24"/>
+                                        <stop offset="50%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </linearGradient>
+                                    <linearGradient id="gpuSideDepth" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#78350f"/>
+                                        <stop offset="100%" stop-color="#451a03"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="58" y="54" width="446" height="222" rx="18" fill="url(#gpuSideDepth)" opacity="0.65"/>
+                                <g fill="#f59e0b">
+                                    <rect x="86" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="101" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="116" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="131" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="146" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="161" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="176" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="206" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="221" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="236" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="251" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="266" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="281" y="276" width="11" height="18" rx="1.5"/>
+                                    <rect x="296" y="276" width="11" height="18" rx="1.5"/>
+                                </g>
+                                <rect x="26" y="38" width="24" height="228" rx="4" fill="#181511" stroke="url(#gpuEdge3D)" stroke-width="2"/>
+                                <rect x="32" y="60" width="12" height="24" rx="2" fill="#0d0c0a" stroke="#b3a48b" stroke-width="1.2"/>
+                                <rect x="32" y="94" width="12" height="24" rx="2" fill="#0d0c0a" stroke="#b3a48b" stroke-width="1.2"/>
+                                <rect x="32" y="128" width="12" height="24" rx="2" fill="#0d0c0a" stroke="#b3a48b" stroke-width="1.2"/>
+                                <rect x="32" y="164" width="12" height="20" rx="2" fill="#0d0c0a" stroke="#f59e0b" stroke-width="1.2"/>
+                                <rect x="50" y="42" width="446" height="224" rx="18" fill="url(#gpuBody3D)" stroke="url(#gpuEdge3D)" stroke-width="2.6"/>
+                                <path d="M68 42 H478 A18 18 0 0 1 496 60 V82 H50 V60 A18 18 0 0 1 68 42 Z" fill="#191612" stroke="rgba(245,158,11,0.35)" stroke-width="1.2"/>
+                                <rect x="50" y="79" width="446" height="3.5" fill="url(#gpuEdge3D)"/>
+                                <g fill="#100e0b" stroke="#f59e0b" stroke-width="1.5">
+                                    <rect x="394" y="51" width="30" height="19" rx="3"/>
+                                    <rect x="432" y="51" width="30" height="19" rx="3"/>
+                                </g>
+                                <circle cx="409" cy="60.5" r="2.3" fill="#f59e0b"/>
+                                <circle cx="447" cy="60.5" r="2.3" fill="#f59e0b"/>
+                                <text x="74" y="67" fill="#f5ebd6" font-size="14.5" font-weight="800" letter-spacing="3.5">SODIUM</text>
+                                <text x="165" y="67" fill="#f59e0b" font-size="11.5" font-weight="700" letter-spacing="2">RTX // 3D</text>
+                                <g stroke="rgba(245,158,11,0.3)" stroke-width="1.6">
+                                    <line x1="268" y1="98" x2="268" y2="250"/>
+                                    <line x1="274" y1="98" x2="274" y2="250"/>
+                                    <line x1="280" y1="98" x2="280" y2="250"/>
+                                </g>
+                                <g transform="translate(164, 174)">
+                                    <circle cx="0" cy="0" r="70" fill="#0f0d0a" stroke="rgba(245,158,11,0.5)" stroke-width="2.2"/>
+                                    <circle cx="0" cy="0" r="61" fill="none" stroke="rgba(245,235,214,0.14)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                                    <g fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round">
+                                        <path d="M0 -20 C16 -46, 42 -40, 48 -20"/>
+                                        <path d="M18 -9 C46 -13, 55 11, 40 29"/>
+                                        <path d="M11 17 C24 44, 2 57, -18 48"/>
+                                        <path d="M-13 15 C-42 29, -55 7, -46 -15"/>
+                                        <path d="M-17 -9 C-38 -31, -18 -53, 2 -51"/>
+                                    </g>
+                                    <circle cx="0" cy="0" r="21" fill="#181511" stroke="#f59e0b" stroke-width="2.2"/>
+                                    <circle cx="0" cy="0" r="6.5" fill="#f5ebd6"/>
+                                </g>
+                                <g transform="translate(382, 174)">
+                                    <circle cx="0" cy="0" r="70" fill="#0f0d0a" stroke="rgba(245,158,11,0.5)" stroke-width="2.2"/>
+                                    <circle cx="0" cy="0" r="61" fill="none" stroke="rgba(245,235,214,0.14)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                                    <g fill="none" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round">
+                                        <path d="M0 -20 C16 -46, 42 -40, 48 -20"/>
+                                        <path d="M18 -9 C46 -13, 55 11, 40 29"/>
+                                        <path d="M11 17 C24 44, 2 57, -18 48"/>
+                                        <path d="M-13 15 C-42 29, -55 7, -46 -15"/>
+                                        <path d="M-17 -9 C-38 -31, -18 -53, 2 -51"/>
+                                    </g>
+                                    <circle cx="0" cy="0" r="21" fill="#181511" stroke="#f59e0b" stroke-width="2.2"/>
+                                    <circle cx="0" cy="0" r="6.5" fill="#f5ebd6"/>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-strip">
+                    <div class="trust-item">
+                        <span class="trust-num">01</span>
+                        <h3 data-i18n="trust1_title">Guaranteed Quality</h3>
+                        <p data-i18n="trust1_desc">Every optimization pack is checked and paired with clear instructions.</p>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-num">02</span>
+                        <h3 data-i18n="trust2_title">Direct Download &amp; Fast Delivery</h3>
+                        <p data-i18n="trust2_desc">Free packs have instant download, and the Paid pack is delivered right on Discord (dskln_).</p>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-num">03</span>
+                        <h3 data-i18n="trust3_title">Direct Contact</h3>
+                        <p data-i18n="trust3_desc">Add me directly on Discord at dskln_ for help, setup, and orders.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGINA 2: PAGINA DE PRODUSE (FREE = DIRECT DOWNLOAD, PAID = COS & CHECKOUT) -->
+        <section class="view-section" id="view-products">
+            <div class="catalog-section">
+                <div class="pricing-top">
+                    <span class="pricing-eyebrow" data-i18n="pricing_eyebrow">PRODUCTS &amp; PRICING</span>
+                    <h2 data-i18n="pricing_title">Choose Free or Paid</h2>
+                    <p data-i18n="pricing_sub">Free items (€0) have direct download. The Windows PRO pack (€5) goes into your cart.</p>
+                </div>
+
+                <div class="filter-bar">
+                    <button type="button" class="filter-pill active" data-cat="free" onclick="filterProducts('free')">Free</button>
+                    <button type="button" class="filter-pill" data-cat="paid" onclick="filterProducts('paid')">Paid</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid"></div>
+
+                <div class="payments-bar">
+                    <span class="payments-title" data-i18n="pay_label">ACCEPTED PAYMENTS</span>
+                    <span class="pay-chip" data-i18n="pay_steam">Steam Gift Cards</span>
+                    <span class="pay-chip" data-i18n="pay_psc">Paysafecard RO (16-digit code)</span>
+                    <span class="pay-chip highlight">Discord: dskln_</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGINA 3: PROOF (VIRUSTOTAL PENTRU OPTIMIZARI + NOTA POWERSHELL SPOTIFY) -->
+        <section class="view-section" id="view-proof">
+            <div class="proof-section">
+                <div class="proof-header">
+                    <span class="pricing-eyebrow" data-i18n="proof_eyebrow">SCAN PROOF &amp; TRANSPARENCY</span>
+                    <h2 data-i18n="proof_title">VirusTotal Proof &amp; Clean Builds</h2>
+                    <p data-i18n="proof_sub">Check the VirusTotal scan screenshots for both optimization packs so you know everything is clean before running anything.</p>
+                </div>
+
+                <div class="proof-grid">
+                    <!-- Card 1: VirusTotal Optimizare Basic -->
+                    <div class="proof-card">
+                        <div class="proof-card-top">
+                            <h3 data-i18n="proof_basic_title">Basic Optimization — VirusTotal</h3>
+                            <span class="vt-pill">VirusTotal</span>
+                        </div>
+                        <p style="color:var(--text-muted); font-size:0.88rem;" data-i18n="proof_basic_desc">
+                            Scan screenshot for the Free Basic Optimization pack. Click the image to inspect in full size.
+                        </p>
+                        <div class="vt-frame" id="vtBasicFrame" onclick="openVtZoom('basic')"></div>
+                    </div>
+
+                    <!-- Card 2: VirusTotal Optimizare PRO Windows -->
+                    <div class="proof-card pro-proof">
+                        <div class="proof-card-top">
+                            <h3 data-i18n="proof_pro_title">Windows PRO Optimization — VirusTotal</h3>
+                            <span class="vt-pill">VirusTotal</span>
+                        </div>
+                        <p style="color:var(--text-muted); font-size:0.88rem;" data-i18n="proof_pro_desc">
+                            Scan screenshot for the Paid Windows PRO Optimization pack. Click the image to inspect in full size.
+                        </p>
+                        <div class="vt-frame" id="vtProFrame" onclick="openVtZoom('pro')"></div>
+                    </div>
+                </div>
+
+                <!-- Card separat pentru Spotify (PowerShell) -->
+                <div class="proof-ps-card">
+                    <div class="proof-card-top">
+                        <h3 data-i18n="proof_ps_title">Spotify (No Ads) — PowerShell Note</h3>
+                        <span class="badge-free">POWERSHELL</span>
+                    </div>
+                    <p style="color:var(--text-muted); font-size:0.9rem;" data-i18n="proof_ps_desc">
+                        For Spotify, we use a PowerShell command/script rather than a packed executable — you can inspect or copy the exact command directly instead of guessing what's inside a file.
+                    </p>
+                    <div class="ps-code-box" id="spotifyPsBox"></div>
+                    <div style="max-width:240px;">
+                        <button type="button" class="btn btn-outline" id="copyPsBtn" onclick="copySpotifyPs()" data-i18n="proof_ps_copy">
+                            Copy PowerShell command
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGINA 4: WHY US + SOCIALS (SodiumX Tech) -->
+        <section class="view-section" id="view-why">
+            <div class="why-section">
+                <div class="why-header">
+                    <span class="pricing-eyebrow" data-i18n="why_eyebrow">WHY SODIUM</span>
+                    <h2 data-i18n="why_title">Built by a dev crew grinding from day one</h2>
+                    <p data-i18n="why_sub">We're just getting started on this domain — no fake corporate fluff, just real builders shipping fast and backing every pack.</p>
+                </div>
+
+                <div class="why-story-card">
+                    <p data-i18n="why_p1">
+                        SODIUM isn't a random one-person template thrown together overnight — we're a small crew of developers actively building, testing, and refining this hub from the ground up. Because we're early in the journey, we put extra effort into every detail on this domain so every tweak, script, and pack feels sharp and reliable.
+                    </p>
+                    <p data-i18n="why_p2">
+                        We keep things straight: free tools stay free with direct download, paid optimization stays transparent, and you talk directly to dskln_ on Discord without middlemen or scripts that break your system.
+                    </p>
+                </div>
+
+                <div class="why-pillars">
+                    <div class="why-pillar">
+                        <span class="why-pillar-tag">01 · DEV TEAM</span>
+                        <h3 data-i18n="why_c1_title">Multiple devs, one standard</h3>
+                        <p data-i18n="why_c1_desc">Different eyes test and polish tweaks before anything reaches this domain.</p>
+                    </div>
+                    <div class="why-pillar">
+                        <span class="why-pillar-tag">02 · EARLY STAGE</span>
+                        <h3 data-i18n="why_c2_title">Hungry &amp; hands-on</h3>
+                        <p data-i18n="why_c2_desc">We're starting out and earning trust the hard way — through working builds and real support.</p>
+                    </div>
+                    <div class="why-pillar">
+                        <span class="why-pillar-tag">03 · NO B.S.</span>
+                        <h3 data-i18n="why_c3_title">Direct to dskln_</h3>
+                        <p data-i18n="why_c3_desc">Fast answers, clear steps, and zero bloatware or hidden catches.</p>
+                    </div>
+                </div>
+
+                <div class="socials-block-title" data-i18n="why_socials_title">OFFICIAL CHANNELS · SODIUMX TECH</div>
+                <div class="socials-grid">
+                    <!-- Inlocuieste href="#" cu linkul tau real de YouTube -->
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-card" id="youtubeSocialLink">
+                        <div class="social-meta">
+                            <div class="social-icon-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="social-platform">YouTube</div>
+                                <div class="social-handle">SodiumX Tech</div>
+                            </div>
+                        </div>
+                        <span class="social-cta" data-i18n="social_yt_cta">Watch &amp; Subscribe →</span>
+                    </a>
+
+                    <!-- Inlocuieste href="#" cu linkul tau real de TikTok -->
+                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-card" id="tiktokSocialLink">
+                        <div class="social-meta">
+                            <div class="social-icon-box">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="social-platform">TikTok</div>
+                                <div class="social-handle">SodiumX Tech</div>
+                            </div>
+                        </div>
+                        <span class="social-cta" data-i18n="social_tt_cta">Follow on TikTok →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGINA 5: CHECKOUT DEDICAT (USERNAME dskln_ + COPIERE AUTOMATA) -->
+        <section class="view-section" id="view-checkout">
+            <div class="checkout-section">
+                <button type="button" class="checkout-back" onclick="openCategory('paid')">
+                    &larr; <span data-i18n="checkout_back">Back to products</span>
+                </button>
+
+                <div class="checkout-header">
+                    <span class="pricing-eyebrow" data-i18n="checkout_eyebrow">SECURE ORDER</span>
+                    <h2 data-i18n="checkout_title">Checkout</h2>
+                    <p data-i18n="checkout_sub">Your order message is generated automatically below. Just copy it and send it to me on Discord.</p>
+                </div>
+
+                <div class="checkout-grid">
+                    <!-- Coloana stanga: Seller + Mesaj Automat -->
+                    <div class="checkout-card highlight-card">
+                        <div class="checkout-card-title">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span data-i18n="checkout_seller_label">VERIFIED DISCORD SELLER</span>
+                        </div>
+
+                        <div class="checkout-seller-box">
+                            <div class="checkout-seller-info">
+                                <img src="avatar_dskln.png" alt="dskln_" onerror="this.replaceWith(createFallbackChip(40))">
+                                <div>
+                                    <div class="seller-name">dskln_</div>
+                                    <div class="seller-badge">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                                        <span data-i18n="checkout_direct">Direct contact · No middleman</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="discord-copy-pill" onclick="copyDiscordHandle(this)" data-i18n="copy_handle">Copy</button>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="checkoutPayMethod" data-i18n="checkout_pay_label">Chosen payment method</label>
+                            <select id="checkoutPayMethod" class="field-select" onchange="updateCheckoutMessage()">
+                                <option value="psc" data-i18n="pay_psc">Paysafecard RO (16-digit code)</option>
+                                <option value="steam" data-i18n="pay_steam">Steam Gift Cards</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="checkoutBuyerName" data-i18n="checkout_buyer_label">Your Discord username (optional)</label>
+                            <input type="text" id="checkoutBuyerName" class="field-input" placeholder="e.g. your_name" oninput="updateCheckoutMessage()">
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="autoOrderMessage" data-i18n="checkout_msg_label">Auto-generated message (copy and send to dskln_)</label>
+                            <textarea id="autoOrderMessage" class="auto-message-box" readonly></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" id="copyCheckoutMsgBtn" onclick="copyCheckoutMessage()" data-i18n="checkout_copy_btn">
+                            Copy order message
+                        </button>
+                        <button type="button" class="btn btn-outline" style="margin-top:0.65rem;" onclick="openDiscordAddModal()" data-i18n="checkout_how_btn">
+                            How to add me on Discord (dskln_)
+                        </button>
+
+                        <div class="checkout-steps">
+                            <div class="checkout-step">
+                                <span class="step-num">1</span>
+                                <span data-i18n-html="step1">Click <strong>Copy order message</strong> above.</span>
+                            </div>
+                            <div class="checkout-step">
+                                <span class="step-num">2</span>
+                                <span data-i18n-html="step2">Add me on Discord at username <strong>dskln_</strong>.</span>
+                            </div>
+                            <div class="checkout-step">
+                                <span class="step-num">3</span>
+                                <span data-i18n-html="step3">Paste the message in DM (Ctrl+V) and send payment for fast delivery.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coloana dreapta: Sumar + Incredere -->
+                    <div class="checkout-card">
+                        <div class="checkout-card-title" data-i18n="checkout_summary_title">ORDER SUMMARY</div>
+                        <div id="checkoutItemsList"></div>
+                        <div class="checkout-total-row">
+                            <span data-i18n="checkout_total_label">Total due</span>
+                            <span id="checkoutTotalAmount">0€</span>
+                        </div>
+
+                        <div class="trust-badges-grid">
+                            <div class="trust-badge-row">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="trust_badge_1">Tested optimization, safe for Windows</span>
+                            </div>
+                            <div class="trust-badge-row">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="trust_badge_2">Direct support from dskln_ after purchase</span>
+                            </div>
+                            <div class="trust-badge-row">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span data-i18n="trust_badge_3">We never ask for passwords or login info</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGINA 6: FAQ EXTINS -->
+        <section class="view-section" id="view-faq">
+            <div class="faq-section">
+                <h2 data-i18n="faq_title">Frequently Asked Questions (FAQ)</h2>
+                <p class="faq-sub" data-i18n="faq_sub">Full details about Free and Paid packs, accepted payments, and direct Discord contact.</p>
+
+                <div class="faq-list" id="faqList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL ZOOM VIRUSTOTAL -->
+    <div class="modal-overlay" id="vtZoomModal">
+        <div class="modal modal-wide">
+            <button type="button" class="close-modal" onclick="closeModal('vtZoomModal')">&times;</button>
+            <h3 id="vtZoomTitle">VirusTotal Proof</h3>
+            <p id="vtZoomSub">Scan screenshot preview.</p>
+            <div id="vtZoomContent"></div>
+            <button type="button" class="btn btn-outline" onclick="closeModal('vtZoomModal')" data-i18n="modal_close">Close</button>
+        </div>
+    </div>
+
+    <!-- MODAL ADD DISCORD PERSONAL (dskln_) -->
+    <div class="modal-overlay" id="discordModal">
+        <div class="modal">
+            <button type="button" class="close-modal" onclick="closeModal('discordModal')">&times;</button>
+            <h3 data-i18n="discord_modal_title">Add Me on Discord</h3>
+            <p data-i18n="discord_modal_desc">No Discord server — add my username dskln_ directly for orders, Free packs, or support.</p>
+
+            <div class="modal-discord-box">
+                <img src="avatar_dskln.png" alt="dskln_" onerror="this.replaceWith(createFallbackChip(38))">
+                <div>
+                    <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--accent); font-weight:800;">USERNAME</div>
+                    <div style="font-size:1.05rem; font-weight:800;">dskln_</div>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="copyDiscordHandle(this)" id="modalCopyHandleBtn">Copy username: dskln_</button>
+            <button type="button" class="btn btn-outline" style="margin-top:0.6rem;" onclick="closeModal('discordModal')" data-i18n="modal_close">Close</button>
+        </div>
+    </div>
+
+    <!-- MODAL COS -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <button type="button" class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+            <h3 data-i18n="cart_modal_title">Your SODIUM Cart</h3>
+            <div class="modal-price" id="cartTotalDisplay">Total: 0€</div>
+            <div class="cart-items-list" id="cartItemsList"></div>
+            <div class="payment-methods">
+                <div class="pay-box">
+                    <strong data-i18n="pay_steam">Steam Gift Cards</strong>
+                    <span style="color:var(--text-muted);" data-i18n="accepted_label">Accepted</span>
+                </div>
+                <div class="pay-box">
+                    <strong data-i18n="pay_psc">Paysafecard RO (16-digit code)</strong>
+                    <span style="color:var(--text-muted);" data-i18n="ro_label">Romania</span>
+                </div>
+                <button type="button" class="btn btn-primary" onclick="goToCheckoutFromCart()" id="cartCheckoutBtn" data-i18n="cart_checkout_btn">Proceed to checkout →</button>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="closeModal('cartModal')" data-i18n="modal_close">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 SODIUM · Discord: <strong>dskln_</strong> · SodiumX Tech. <span data-i18n="footer_rights">All rights reserved.</span>
+    </footer>
+
+    <script>
+        // Pune aici imaginile tale de VirusTotal (ex: 'vt_basic.png' si 'vt_pro.png')
+        const VT_IMAGES = {
+            basic: '',
+            pro: ''
+        };
+
+        // Pune aici comanda ta de PowerShell pentru Spotify
+        const SPOTIFY_POWERSHELL_CMD = 'irm https://example.com/spotify-clean | iex';
+
+        const TRANSLATIONS = {
+            ro: {
+                nav_home: 'Acasă',
+                nav_products: 'Produse',
+                nav_proof: 'Proof',
+                nav_why: 'Why Us',
+                nav_faq: 'FAQ',
+                cart_label: 'Coș',
+                hero_looking: 'Cauți',
+                hero_covered: 'Noi te acoperim.',
+                hero_desc: '<strong>SODIUM</strong> este spațiul tău pentru pachete gratuite cu download direct și optimizare PRO de Windows — selectează <strong>Free</strong> sau <strong>Paid</strong> din meniul de sus.',
+                discord_add_label: 'ADD PE DISCORD',
+                copy_handle: 'Copiază',
+                copied_handle: 'Copiat!',
+                btn_add_discord: 'Add Discord: dskln_',
+                btn_check_products: 'Vezi Produsele',
+                trust1_title: 'Calitate Garantată',
+                trust1_desc: 'Fiecare pachet de optimizare este verificat și pregătit cu instrucțiuni clare.',
+                trust2_title: 'Download Direct & Livrare Rapidă',
+                trust2_desc: 'Resursele Free au download instant, iar pachetul Paid îl primești imediat pe Discord (dskln_).',
+                trust3_title: 'Contact Direct',
+                trust3_desc: 'Îmi dai add direct pe Discord la dskln_ pentru ajutor, configurare și comenzi.',
+                pricing_eyebrow: 'PRODUSE & PREȚURI',
+                pricing_title: 'Alege categoria Free sau Paid',
+                pricing_sub: 'Resursele Free (0€) au download direct, iar pachetul PRO Windows (5€) se adaugă în coș.',
+                pay_label: 'PLĂȚI ACCEPTATE',
+                pay_steam: 'Steam Gift Cards',
+                pay_psc: 'Paysafecard RO (cod 16 cifre)',
+                accepted_label: 'Acceptat',
+                ro_label: 'România',
+                buyer_placeholder: 'ex: nume_tau',
+                proof_eyebrow: 'DOVEZI SCANARE & TRANSPARENȚĂ',
+                proof_title: 'Poze VirusTotal & Detalii Clean',
+                proof_sub: 'Aici poți vedea pozele de pe VirusTotal pentru ambele optimizări ca să fii sigur că nu sunt viruși, plus nota de PowerShell pentru Spotify.',
+                proof_basic_title: 'Optimizare Basic — VirusTotal',
+                proof_basic_desc: 'Poză scanare VirusTotal pentru Optimizare Basic (0€). Apasă pe imagine pentru mărire.',
+                proof_pro_title: 'Optimizare PRO Windows — VirusTotal',
+                proof_pro_desc: 'Poză scanare VirusTotal pentru Optimizare PRO Windows (5€). Apasă pe imagine pentru mărire.',
+                vt_missing_title: 'Poză VirusTotal neîncărcată încă',
+                vt_missing_desc: 'Setează calea imaginii în VT_IMAGES din codul JS.',
+                proof_ps_title: 'Spotify (No Ads) — Notă PowerShell',
+                proof_ps_desc: 'Pentru Spotify folosim o comandă/script PowerShell — poți vedea și copia direct comanda fără să descarci un fișier ascuns.',
+                proof_ps_copy: 'Copiază comanda PowerShell',
+                proof_ps_copied: 'Comanda a fost copiată!',
+                why_eyebrow: 'DE CE SODIUM',
+                why_title: 'O echipă de developeri care trage tare de la început',
+                why_sub: 'Suntem la început pe acest domeniu — fără vrăjeală corporatistă, doar developeri reali care construiesc și livrează pe bune.',
+                why_p1: 'SODIUM nu este un proiect făcut la repezeală de o singură persoană — suntem mai mulți developeri care lucrăm împreună la acest site și la pachetele lui. Fiind la început pe acest domeniu, băgăm focus maxim în fiecare detaliu ca să arate, să meargă și să inspire încredere de la prima secundă.',
+                why_p2: 'Punem accent pe lucruri clare: ce e Free are download direct, pachetul Paid e gândit serios pentru performanță, iar discuția se face direct cu dskln_ pe Discord, fără intermediari și fără promisiuni goale.',
+                why_c1_title: 'Mai mulți developeri, același standard',
+                why_c1_desc: 'Testăm, ajustăm și curățăm fiecare detaliu înainte să ajungă pe acest domeniu.',
+                why_c2_title: 'La început, dar cu foame de performanță',
+                why_c2_desc: 'Știm că suntem la început de drum și construim reputația prin fapte, nu prin vorbe goale.',
+                why_c3_title: 'Discuție directă cu dskln_',
+                why_c3_desc: 'Intri direct la dskln_ pe Discord pentru întrebări, comenzi și ajutor real.',
+                why_socials_title: 'CANALE OFICIALE · SODIUMX TECH',
+                social_yt_cta: 'Abonează-te pe YouTube →',
+                social_tt_cta: 'Urmărește pe TikTok →',
+                faq_title: 'Întrebări frecvente (FAQ)',
+                faq_sub: 'Detalii complete despre pachetele Free și Paid, metodele de plată și contactul direct pe Discord.',
+                footer_rights: 'Toate drepturile rezervate.',
+                modal_close: 'Închide',
+                discord_modal_title: 'Adaugă-mă pe Discord',
+                discord_modal_desc: 'Nu folosesc server de Discord — îmi dai direct add pe username-ul dskln_ pentru comenzi, resurse Free sau suport.',
+                cart_modal_title: 'Coșul tău SODIUM',
+                cart_empty: 'Coșul este gol momentan. Adaugă pachetul Paid din categoria Paid.',
+                cart_checkout_btn: 'Finalizează comanda →',
+                btn_download: 'Download Direct',
+                btn_buy_now: 'Cumpără acum →',
+                btn_add_cart: '+ Coș',
+                btn_added_cart: 'Adăugat ✓',
+                badge_free: 'FREE',
+                badge_pro: 'RECOMANDAT',
+                per_once: '/ o singură dată',
+                checkout_back: 'Înapoi la produse',
+                checkout_eyebrow: 'COMANDĂ SECURIZATĂ',
+                checkout_title: 'Finalizare comandă',
+                checkout_sub: 'Mesajul cu comanda ta se generează automat mai jos. Doar îl copiezi și mi-l trimiți pe Discord.',
+                checkout_seller_label: 'VÂNZĂTOR VERIFICAT DISCORD',
+                checkout_direct: 'Contact direct · Fără intermediari',
+                checkout_pay_label: 'Metodă de plată aleasă',
+                checkout_buyer_label: 'Username-ul tău de Discord (opțional)',
+                checkout_msg_label: 'Mesaj generat automat (copiază și trimite la dskln_)',
+                checkout_copy_btn: 'Copiază mesajul comenzii',
+                checkout_copied_btn: 'Mesajul a fost copiat! Trimite-l la dskln_',
+                checkout_how_btn: 'Cum îmi dai add pe Discord (dskln_)',
+                checkout_summary_title: 'SUMAR COMANDĂ',
+                checkout_total_label: 'Total de plată',
+                step1: 'Apasă pe <strong>Copiază mesajul comenzii</strong> de mai sus.',
+                step2: 'Dă-mi add pe Discord la username-ul <strong>dskln_</strong>.',
+                step3: 'Lipește mesajul în privat (Ctrl+V) și trimite plata pentru livrare rapidă.',
+                trust_badge_1: 'Optimizare testată, sigură pentru Windows',
+                trust_badge_2: 'Suport direct de la dskln_ după achiziție',
+                trust_badge_3: 'Nu cerem parole sau date de logare',
+                words: ['Optimizare Basic?', 'Spotify?', 'Microsoft Word Pack?', 'Optimizare PRO Windows?']
+            },
+            en: {
+                nav_home: 'Home',
+                nav_products: 'Products',
+                nav_proof: 'Proof',
+                nav_why: 'Why Us',
+                nav_faq: 'FAQ',
+                cart_label: 'Cart',
+                hero_looking: 'Looking for',
+                hero_covered: "We've got you covered.",
+                hero_desc: '<strong>SODIUM</strong> is your hub for free direct-download packs and PRO Windows optimization — pick <strong>Free</strong> or <strong>Paid</strong> from the top menu.',
+                discord_add_label: 'ADD ON DISCORD',
+                copy_handle: 'Copy',
+                copied_handle: 'Copied!',
+                btn_add_discord: 'Add Discord: dskln_',
+                btn_check_products: 'Check our Products',
+                trust1_title: 'Guaranteed Quality',
+                trust1_desc: 'Every optimization pack is checked and paired with clear instructions.',
+                trust2_title: 'Direct Download & Fast Delivery',
+                trust2_desc: 'Free packs have instant download, and the Paid pack is delivered right on Discord (dskln_).',
+                trust3_title: 'Direct Contact',
+                trust3_desc: 'Add me directly on Discord at dskln_ for help, setup, and orders.',
+                pricing_eyebrow: 'PRODUCTS & PRICING',
+                pricing_title: 'Choose Free or Paid',
+                pricing_sub: 'Free items (€0) have direct download. The Windows PRO pack (€5) goes into your cart.',
+                pay_label: 'ACCEPTED PAYMENTS',
+                pay_steam: 'Steam Gift Cards',
+                pay_psc: 'Paysafecard RO (16-digit code)',
+                accepted_label: 'Accepted',
+                ro_label: 'Romania',
+                buyer_placeholder: 'e.g. your_name',
+                proof_eyebrow: 'SCAN PROOF & TRANSPARENCY',
+                proof_title: 'VirusTotal Proof & Clean Builds',
+                proof_sub: 'Check the VirusTotal scan screenshots for both optimization packs so you know everything is clean before running anything.',
+                proof_basic_title: 'Basic Optimization — VirusTotal',
+                proof_basic_desc: 'VirusTotal scan screenshot for the Free Basic Optimization pack. Click the image to inspect in full size.',
+                proof_pro_title: 'Windows PRO Optimization — VirusTotal',
+                proof_pro_desc: 'VirusTotal scan screenshot for the Paid Windows PRO Optimization pack. Click the image to inspect in full size.',
+                vt_missing_title: 'VirusTotal image not set yet',
+                vt_missing_desc: 'Add your screenshot path inside VT_IMAGES in the JS code.',
+                proof_ps_title: 'Spotify (No Ads) — PowerShell Note',
+                proof_ps_desc: 'For Spotify we use a PowerShell command/script — you can view and copy the command directly instead of guessing what is inside a file.',
+                proof_ps_copy: 'Copy PowerShell command',
+                proof_ps_copied: 'PowerShell command copied!',
+                why_eyebrow: 'WHY SODIUM',
+                why_title: 'Built by a dev crew grinding from day one',
+                why_sub: "We're just getting started on this domain — no fake corporate fluff, just real builders shipping fast and backing every pack.",
+                why_p1: "SODIUM isn't a random one-person template thrown together overnight — we're a small crew of developers actively building, testing, and refining this hub from the ground up. Because we're early in the journey, we put extra effort into every detail on this domain so every tweak, script, and pack feels sharp and reliable.",
+                why_p2: "We keep things straight: free tools stay free with direct download, paid optimization stays transparent, and you talk directly to dskln_ on Discord without middlemen or scripts that break your system.",
+                why_c1_title: 'Multiple devs, one standard',
+                why_c1_desc: 'Different eyes test and polish tweaks before anything reaches this domain.',
+                why_c2_title: 'Early stage, high drive',
+                why_c2_desc: "We're starting out and earning trust the hard way — through working builds and real support.",
+                why_c3_title: 'Direct to dskln_',
+                why_c3_desc: 'Fast answers, clear steps, and zero bloatware or hidden catches.',
+                why_socials_title: 'OFFICIAL CHANNELS · SODIUMX TECH',
+                social_yt_cta: 'Watch & Subscribe →',
+                social_tt_cta: 'Follow on TikTok →',
+                faq_title: 'Frequently Asked Questions (FAQ)',
+                faq_sub: 'Full details about Free and Paid packs, accepted payments, and direct Discord contact.',
+                footer_rights: 'All rights reserved.',
+                modal_close: 'Close',
+                discord_modal_title: 'Add Me on Discord',
+                discord_modal_desc: 'No Discord server — add my username dskln_ directly for orders, Free packs, or support.',
+                cart_modal_title: 'Your SODIUM Cart',
+                cart_empty: 'Your cart is currently empty. Add the Paid pack from the Paid tab.',
+                cart_checkout_btn: 'Proceed to checkout →',
+                btn_download: 'Direct Download',
+                btn_buy_now: 'Buy Now →',
+                btn_add_cart: '+ Cart',
+                btn_added_cart: 'Added ✓',
+                badge_free: 'FREE',
+                badge_pro: 'MOST PICKED',
+                per_once: '/ one-time',
+                checkout_back: 'Back to products',
+                checkout_eyebrow: 'SECURE ORDER',
+                checkout_title: 'Checkout',
+                checkout_sub: 'Your order message is generated automatically below. Just copy it and send it to me on Discord.',
+                checkout_seller_label: 'VERIFIED DISCORD SELLER',
+                checkout_direct: 'Direct contact · No middleman',
+                checkout_pay_label: 'Chosen payment method',
+                checkout_buyer_label: 'Your Discord username (optional)',
+                checkout_msg_label: 'Auto-generated message (copy and send to dskln_)',
+                checkout_copy_btn: 'Copy order message',
+                checkout_copied_btn: 'Message copied! Send it to dskln_',
+                checkout_how_btn: 'How to add me on Discord (dskln_)',
+                checkout_summary_title: 'ORDER SUMMARY',
+                checkout_total_label: 'Total due',
+                step1: 'Click <strong>Copy order message</strong> above.',
+                step2: 'Add me on Discord at username <strong>dskln_</strong>.',
+                step3: 'Paste the message in DM (Ctrl+V) and send payment for fast delivery.',
+                trust_badge_1: 'Tested optimization, safe for Windows',
+                trust_badge_2: 'Direct support from dskln_ after purchase',
+                trust_badge_3: 'We never ask for passwords or login info',
+                words: ['Basic Optimization?', 'Spotify?', 'Microsoft Word Pack?', 'Windows PRO Optimization?']
+            }
+        };
+
+        const PRODUCTS = [
+            {
+                id: 'opt-basic',
+                category: 'free',
+                featured: false,
+                priceNum: 0,
+                priceEur: '0€',
+                downloadUrl: '#',
+                ro: {
+                    name: 'Optimizare Basic',
+                    desc: 'Curățare de bază pentru Windows, fișiere temporare și startup.',
+                    features: [
+                        'Curățare fișiere Temp & cache',
+                        'Dezactivare aplicații Startup inutile',
+                        'Profil alimentare High Performance'
+                    ]
+                },
+                en: {
+                    name: 'Basic Optimization',
+                    desc: 'Essential Windows cleanup, temp files, and startup control.',
+                    features: [
+                        'Temp files & cache cleanup',
+                        'Disable unneeded Startup apps',
+                        'High Performance power plan'
+                    ]
+                }
+            },
+            {
+                id: 'spotify-no-ads',
+                category: 'free',
+                featured: false,
+                priceNum: 0,
+                priceEur: '0€',
+                downloadUrl: '#',
+                ro: {
+                    name: 'Spotify',
+                    desc: 'No ads.',
+                    features: [
+                        'No ads',
+                        'Configurare rapidă',
+                        'Contact direct: dskln_'
+                    ]
+                },
+                en: {
+                    name: 'Spotify',
+                    desc: 'No ads.',
+                    features: [
+                        'No ads',
+                        'Quick setup',
+                        'Direct contact: dskln_'
+                    ]
+                }
+            },
+            {
+                id: 'ms-word-pack',
+                category: 'free',
+                featured: false,
+                priceNum: 0,
+                priceEur: '0€',
+                downloadUrl: '#',
+                ro: {
+                    name: 'Microsoft Word Pack',
+                    desc: 'Include Word, Excel, PowerPoint și restul aplicațiilor office.',
+                    features: [
+                        'Include Word, Excel și PowerPoint',
+                        'Toate aplicațiile de birou la pachet',
+                        'Ghid rapid de configurare și compatibilitate'
+                    ]
+                },
+                en: {
+                    name: 'Microsoft Word Pack',
+                    desc: 'Includes Word, Excel, PowerPoint, and the rest of the office suite.',
+                    features: [
+                        'Includes Word, Excel, and PowerPoint',
+                        'All office apps included in the pack',
+                        'Quick setup and compatibility guide'
+                    ]
+                }
+            },
+            {
+                id: 'opt-pro-windows',
+                category: 'paid',
+                featured: true,
+                priceNum: 5,
+                priceEur: '5€',
+                ro: {
+                    name: 'Optimizare PRO Windows',
+                    desc: 'Pachet complet pentru latență scăzută și performanță maximă.',
+                    features: [
+                        'Tot ce include Optimizare Basic',
+                        'Tweaks avansate registru & servicii',
+                        'Optimizare rețea & latență input',
+                        'Ajutor direct pe Discord la dskln_'
+                    ]
+                },
+                en: {
+                    name: 'Windows PRO Optimization',
+                    desc: 'Full pack for lower latency and maximum performance.',
+                    features: [
+                        'Everything in Basic Optimization',
+                        'Advanced registry & service tweaks',
+                        'Network & input latency tuning',
+                        'Direct Discord help at dskln_'
+                    ]
+                }
+            }
+        ];
+
+        const FAQ_ITEMS = [
+            {
+                ro: {
+                    q: 'Cum iau legătura cu tine? Ai server de Discord?',
+                    a: 'Nu fac server de Discord. Îmi dai direct add pe username-ul dskln_, lipești mesajul copiat din pagina de checkout și te ajut imediat.'
+                },
+                en: {
+                    q: 'How do I contact you? Do you have a Discord server?',
+                    a: 'No Discord server. Just add my username dskln_ directly, paste the message copied from checkout, and I will help you right away.'
+                }
+            },
+            {
+                ro: {
+                    q: 'Ce metode de plată accepți pentru pachetul Paid?',
+                    a: 'Accept doar Steam Gift Cards și Paysafecard de România (cod din 16 cifre). Nu folosesc alte metode de plată.'
+                },
+                en: {
+                    q: 'What payment methods do you accept for Paid items?',
+                    a: 'I only accept Steam Gift Cards and Romania Paysafecard (16-digit code). No other payment methods are used.'
+                }
+            },
+            {
+                ro: {
+                    q: 'Cum descarc produsele din categoria Free?',
+                    a: 'Produsele Free (Optimizare Basic, Spotify și Microsoft Word Pack) au buton de Download Direct chiar pe pagina de produse, fără să fie nevoie să le pui în coș.'
+                },
+                en: {
+                    q: 'How do I download items from the Free category?',
+                    a: 'Free items (Basic Optimization, Spotify, and Microsoft Word Pack) have a Direct Download button right on the products page without needing to add them to your cart.'
+                }
+            },
+            {
+                ro: {
+                    q: 'Ce include pachetul Optimizare PRO Windows (5€)?',
+                    a: 'Include tot ce este în Optimizare Basic, plus ajustări mai detaliate de servicii și registru Windows, optimizare de rețea, reducerea latenței de input și ghidare directă la dskln_.'
+                },
+                en: {
+                    q: 'What does Windows PRO Optimization (€5) include?',
+                    a: 'It includes everything in Basic Optimization, plus deeper Windows service and registry adjustments, network optimization, input latency reduction, and direct guidance at dskln_.'
+                }
+            }
+        ];
+
+        let currentLang = 'en';
+        let currentCategory = 'free';
+        let cart = [];
+
+        let wordIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+
+        const checkIconSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        const downloadIconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
+
+        function runTypewriter() {
+            const target = document.getElementById('typewriterText');
+            if (!target) return;
+            const words = TRANSLATIONS[currentLang].words;
+            const currentWord = words[wordIdx % words.length];
+
+            if (isDeleting) {
+                charIdx--;
+                target.textContent = currentWord.substring(0, charIdx);
+            } else {
+                charIdx++;
+                target.textContent = currentWord.substring(0, charIdx);
+            }
+
+            let delay = isDeleting ? 45 : 85;
+            if (!isDeleting && charIdx === currentWord.length) {
+                delay = 1600;
+                isDeleting = true;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                delay = 300;
+            }
+            setTimeout(runTypewriter, delay);
+        }
+
+        function createFallbackChip(size) {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('width', size);
+            svg.setAttribute('height', size);
+            svg.setAttribute('viewBox', '0 0 100 100');
+
+            const strokeColor = '#f59e0b';
+            const outer = document.createElementNS(svgNS, 'rect');
+            outer.setAttribute('x', '22'); outer.setAttribute('y', '22');
+            outer.setAttribute('width', '56'); outer.setAttribute('height', '56');
+            outer.setAttribute('rx', '6'); outer.setAttribute('fill', 'none');
+            outer.setAttribute('stroke', strokeColor); outer.setAttribute('stroke-width', '5');
+            svg.appendChild(outer);
+
+            const inner = document.createElementNS(svgNS, 'rect');
+            inner.setAttribute('x', '31'); inner.setAttribute('y', '31');
+            inner.setAttribute('width', '38'); inner.setAttribute('height', '38');
+            inner.setAttribute('rx', '3'); inner.setAttribute('fill', 'none');
+            inner.setAttribute('stroke', strokeColor); inner.setAttribute('stroke-width', '3');
+            svg.appendChild(inner);
+
+            for (let x = 36; x <= 64; x += 7) {
+                for (let y = 36; y <= 64; y += 7) {
+                    const dot = document.createElementNS(svgNS, 'circle');
+                    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+                    dot.setAttribute('r', '1.7'); dot.setAttribute('fill', strokeColor);
+                    svg.appendChild(dot);
+                }
+            }
+
+            [28, 39, 50, 61, 72].forEach((pos) => {
+                [[pos, 12, pos, 21], [pos, 79, pos, 88], [12, pos, 21, pos], [79, pos, 88, pos]].forEach(([x1, y1, x2, y2]) => {
+                    const line = document.createElementNS(svgNS, 'line');
+                    line.setAttribute('x1', x1); line.setAttribute('y1', y1);
+                    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+                    line.setAttribute('stroke', strokeColor); line.setAttribute('stroke-width', '4');
+                    line.setAttribute('stroke-linecap', 'round');
+                    svg.appendChild(line);
+                });
+            });
+
+            return svg;
+        }
+
+        function switchView(viewName) {
+            document.querySelectorAll('.view-section').forEach((sec) => sec.classList.remove('active'));
+            document.getElementById(`view-${viewName}`).classList.add('active');
+
+            document.getElementById('nav-home').classList.toggle('active', viewName === 'home');
+            document.getElementById('nav-products').classList.toggle('active', viewName === 'products' || viewName === 'checkout');
+            document.getElementById('nav-proof').classList.toggle('active', viewName === 'proof');
+            document.getElementById('nav-why').classList.toggle('active', viewName === 'why');
+            document.getElementById('nav-faq').classList.toggle('active', viewName === 'faq');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleDropdown(event) {
+            event.stopPropagation();
+            document.getElementById('categoryDropdown').classList.toggle('open');
+        }
+
+        function openCategory(cat) {
+            document.getElementById('categoryDropdown').classList.remove('open');
+            switchView('products');
+            filterProducts(cat);
+        }
+
+        function filterProducts(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-pill').forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+            });
+            renderProducts();
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            charIdx = 0;
+            isDeleting = false;
+            document.documentElement.lang = lang;
+            document.getElementById('btn-ro').classList.toggle('active', lang === 'ro');
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+            const dict = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach((el) => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+
+            const buyerInput = document.getElementById('checkoutBuyerName');
+            if (buyerInput && dict.buyer_placeholder) {
+                buyerInput.placeholder = dict.buyer_placeholder;
+            }
+
+            renderProducts();
+            renderProof();
+            renderFaq();
+            renderCart();
+            renderCheckout();
+        }
+
+        function renderProof() {
+            const dict = TRANSLATIONS[currentLang];
+            const basicFrame = document.getElementById('vtBasicFrame');
+            const proFrame = document.getElementById('vtProFrame');
+            const psBox = document.getElementById('spotifyPsBox');
+
+            if (basicFrame) {
+                basicFrame.innerHTML = VT_IMAGES.basic
+                    ? `<img src="${VT_IMAGES.basic}" alt="VirusTotal Basic Optimization">`
+                    : `<div class="vt-placeholder"><strong>${dict.vt_missing_title}</strong><span>${dict.vt_missing_desc}</span></div>`;
+            }
+
+            if (proFrame) {
+                proFrame.innerHTML = VT_IMAGES.pro
+                    ? `<img src="${VT_IMAGES.pro}" alt="VirusTotal Windows PRO Optimization">`
+                    : `<div class="vt-placeholder"><strong>${dict.vt_missing_title}</strong><span>${dict.vt_missing_desc}</span></div>`;
+            }
+
+            if (psBox) {
+                psBox.textContent = SPOTIFY_POWERSHELL_CMD;
+            }
+        }
+
+        function openVtZoom(type) {
+            const dict = TRANSLATIONS[currentLang];
+            const src = VT_IMAGES[type];
+            const titleEl = document.getElementById('vtZoomTitle');
+            const subEl = document.getElementById('vtZoomSub');
+            const contentEl = document.getElementById('vtZoomContent');
+
+            if (type === 'basic') {
+                titleEl.textContent = dict.proof_basic_title;
+                subEl.textContent = dict.proof_basic_desc;
+            } else {
+                titleEl.textContent = dict.proof_pro_title;
+                subEl.textContent = dict.proof_pro_desc;
+            }
+
+            contentEl.innerHTML = src
+                ? `<img src="${src}" alt="VirusTotal Scan" class="zoom-modal-img">`
+                : `<div class="vt-placeholder" style="margin-bottom:1rem;"><strong>${dict.vt_missing_title}</strong><span>${dict.vt_missing_desc}</span></div>`;
+
+            document.getElementById('vtZoomModal').classList.add('active');
+        }
+
+        function copySpotifyPs() {
+            const btn = document.getElementById('copyPsBtn');
+            const dict = TRANSLATIONS[currentLang];
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(SPOTIFY_POWERSHELL_CMD).catch(() => {});
+            }
+            if (btn) {
+                btn.textContent = dict.proof_ps_copied;
+                setTimeout(() => { btn.textContent = dict.proof_ps_copy; }, 1600);
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const dict = TRANSLATIONS[currentLang];
+            const filtered = PRODUCTS.filter((p) => p.category === currentCategory);
+
+            grid.innerHTML = filtered.map((item) => {
+                const loc = item[currentLang];
+                const badgeHtml = item.featured
+                    ? `<span class="badge-pro">${dict.badge_pro}</span>`
+                    : `<span class="badge-free">${dict.badge_free}</span>`;
+                const periodHtml = item.featured ? `<span class="shop-period">${dict.per_once}</span>` : '';
+                const featuresHtml = loc.features.map((f) => `<li>${checkIconSvg}<span>${f}</span></li>`).join('');
+
+                const actionsHtml = item.category === 'free'
+                    ? `<a href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" class="shop-btn-main" download>${downloadIconSvg}<span>${dict.btn_download}</span></a>`
+                    : `<button type="button" class="shop-btn-main" onclick="buyNow('${item.id}')">${dict.btn_buy_now}</button>
+                       <button type="button" class="shop-btn-cart" onclick="addToCart('${item.id}', this)">${dict.btn_add_cart}</button>`;
+
+                return `
+                    <div class="shop-card ${item.featured ? 'featured' : ''}">
+                        <div>
+                            <div class="shop-card-head">
+                                <span class="shop-title">${loc.name}</span>
+                                ${badgeHtml}
+                            </div>
+                            <div class="shop-price-line">
+                                <span class="shop-price">${item.priceEur}</span>
+                                ${periodHtml}
+                            </div>
+                            <div class="shop-desc">${loc.desc}</div>
+                            <div class="shop-sep"></div>
+                            <ul class="shop-features">${featuresHtml}</ul>
+                        </div>
+                        <div class="shop-actions">
+                            ${actionsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function addToCart(id, btnEl) {
+            const item = PRODUCTS.find((p) => p.id === id && p.category === 'paid');
+            if (!item) return;
+            cart.push(item);
+            renderCart();
+
+            if (btnEl) {
+                const orig = btnEl.textContent;
+                btnEl.textContent = TRANSLATIONS[currentLang].btn_added_cart;
+                setTimeout(() => { btnEl.textContent = orig; }, 1200);
+            }
+        }
+
+        function buyNow(id) {
+            const item = PRODUCTS.find((p) => p.id === id && p.category === 'paid');
+            if (!item) return;
+            if (cart.length === 0) {
+                cart.push(item);
+            }
+            renderCart();
+            renderCheckout();
+            switchView('checkout');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            renderCart();
+            renderCheckout();
+        }
+
+        function renderCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotalDisplay');
+            const checkoutBtn = document.getElementById('cartCheckoutBtn');
+            const dict = TRANSLATIONS[currentLang];
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="margin:0; text-align:center;">${dict.cart_empty}</p>`;
+                totalEl.textContent = 'Total: 0€';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let total = 0;
+            list.innerHTML = cart.map((item, idx) => {
+                total += item.priceNum;
+                return `
+                    <div class="cart-row">
+                        <span>${item[currentLang].name}</span>
+                        <span>
+                            <strong>${item.priceEur}</strong>
+                            <button type="button" class="remove-item-btn" onclick="removeFromCart(${idx})">&times;</button>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+            totalEl.textContent = `Total: ${total}€`;
+        }
+
+        function goToCheckoutFromCart() {
+            if (cart.length === 0) return;
+            closeModal('cartModal');
+            renderCheckout();
+            switchView('checkout');
+        }
+
+        function renderCheckout() {
+            const listEl = document.getElementById('checkoutItemsList');
+            const totalEl = document.getElementById('checkoutTotalAmount');
+            if (!listEl || !totalEl) return;
+
+            if (cart.length === 0) {
+                listEl.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">${TRANSLATIONS[currentLang].cart_empty}</p>`;
+                totalEl.textContent = '0€';
+            } else {
+                let total = 0;
+                listEl.innerHTML = cart.map((item) => {
+                    total += item.priceNum;
+                    return `
+                        <div class="checkout-summary-item">
+                            <span>${item[currentLang].name}</span>
+                            <strong>${item.priceEur}</strong>
+                        </div>
+                    `;
+                }).join('');
+                totalEl.textContent = `${total}€`;
+            }
+
+            updateCheckoutMessage();
+        }
+
+        function updateCheckoutMessage() {
+            const msgBox = document.getElementById('autoOrderMessage');
+            if (!msgBox) return;
+
+            const dict = TRANSLATIONS[currentLang];
+            const payKey = document.getElementById('checkoutPayMethod').value;
+            const payMethod = payKey === 'steam' ? dict.pay_steam : dict.pay_psc;
+            const buyer = document.getElementById('checkoutBuyerName').value.trim();
+            const itemsText = cart.length > 0
+                ? cart.map((i) => `${i[currentLang].name} (${i.priceEur})`).join(', ')
+                : 'Windows PRO Optimization (5€)';
+            const total = cart.length > 0
+                ? cart.reduce((acc, i) => acc + i.priceNum, 0)
+                : 5;
+
+            if (currentLang === 'ro') {
+                msgBox.value =
+                    `Salut dskln_! Vreau să cumpăr de pe SODIUM:\n` +
+                    `• Produs: ${itemsText}\n` +
+                    `• Total: ${total}€\n` +
+                    `• Plată: ${payMethod}` +
+                    (buyer ? `\n• Discord-ul meu: ${buyer}` : '');
+            } else {
+                msgBox.value =
+                    `Hi dskln_! I'd like to buy from SODIUM:\n` +
+                    `• Product: ${itemsText}\n` +
+                    `• Total: ${total}€\n` +
+                    `• Payment: ${payMethod}` +
+                    (buyer ? `\n• My Discord: ${buyer}` : '');
+            }
+        }
+
+        function copyCheckoutMessage() {
+            const msgBox = document.getElementById('autoOrderMessage');
+            const btn = document.getElementById('copyCheckoutMsgBtn');
+            const dict = TRANSLATIONS[currentLang];
+            if (!msgBox) return;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(msgBox.value).catch(() => {
+                    msgBox.select();
+                    document.execCommand('copy');
+                });
+            } else {
+                msgBox.select();
+                document.execCommand('copy');
+            }
+
+            btn.textContent = dict.checkout_copied_btn;
+            setTimeout(() => { btn.textContent = dict.checkout_copy_btn; }, 2200);
+        }
+
+        function renderFaq() {
+            const list = document.getElementById('faqList');
+            list.innerHTML = FAQ_ITEMS.map((item, idx) => {
+                const loc = item[currentLang];
+                return `
+                    <div class="faq-item" id="faq-${idx}">
+                        <button type="button" class="faq-question" onclick="toggleFaq(${idx})">
+                            <span>${loc.q}</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">${loc.a}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleFaq(idx) {
+            document.getElementById(`faq-${idx}`).classList.toggle('open');
+        }
+
+        function copyDiscordHandle(btnEl) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText('dskln_').catch(() => {});
+            }
+            if (btnEl) {
+                const orig = btnEl.textContent;
+                btnEl.textContent = TRANSLATIONS[currentLang].copied_handle;
+                setTimeout(() => { btnEl.textContent = orig; }, 1500);
+            }
+        }
+
+        function openDiscordAddModal() {
+            document.getElementById('discordModal').classList.add('active');
+        }
+
+        function openCartModal() {
+            renderCart();
+            document.getElementById('cartModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        window.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('categoryDropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+            if (e.target.id === 'discordModal') closeModal('discordModal');
+            if (e.target.id === 'cartModal') closeModal('cartModal');
+            if (e.target.id === 'vtZoomModal') closeModal('vtZoomModal');
+        });
+
+        setLanguage('en');
+        runTypewriter();
+    </script>
+</body>
+</html>
